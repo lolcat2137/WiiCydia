@@ -1,0 +1,29 @@
+
+name: Build Cydia Wii
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+
+      - name: Compile Wii application
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/source \
+            devkitpro/devkitppc:latest \
+            make
+
+      - name: Upload boot.dol
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cydia-Wii
+          path: source/boot.dol
