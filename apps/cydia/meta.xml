@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+  <name>Cydia</name>
+  <coder>Cydia Wii Project</coder>
+  <version>0.1-dev</version>
+  <release_date>20261223000000</release_date>
+  <short_description>iOS 6-inspired homebrew package browser</short_description>
+  <long_description>Early development shell. The graphical interface and Open Shop Channel integration are not implemented yet.</long_description>
+  <no_ios_reload />
+</app>
